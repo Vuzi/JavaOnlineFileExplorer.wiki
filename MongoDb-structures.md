@@ -3,7 +3,7 @@
 Users are stored in the document "users".
 
 ### Structure
-```
+```json
 { 
   "_id" : ObjectId("..."),
   "login" : "vuzi",
