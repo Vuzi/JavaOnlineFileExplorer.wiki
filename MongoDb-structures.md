@@ -73,7 +73,7 @@ db.directories.insert({ name : "B",    path : "/test/",   owner : user._id });
 db.directories.insert({ name : "C",    path : "/test/B/", owner : user._id });
 ```
 
-#### Get all the directory of an user
+#### Get all the directories of an user
 ```
 db.directories.find({ owner : user._id });
 ```
