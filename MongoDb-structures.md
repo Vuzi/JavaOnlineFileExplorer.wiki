@@ -124,6 +124,7 @@ Note that this will still work with root directories :
 ```
 db.directories.findOne({ owner : me._id, path: null, name : "test" });
 ```
+
 > Java driver equivalent:
 ```
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
