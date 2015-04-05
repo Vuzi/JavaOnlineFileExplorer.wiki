@@ -89,7 +89,7 @@ db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 ```
 The regex here use '^' and '$' to ensure that the path match perfectly.
 
-Java driver equivalent:
+> Java driver equivalent:
 
 ```
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
