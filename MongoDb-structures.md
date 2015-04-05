@@ -58,11 +58,13 @@ Directories are stored in the document "directories". The main difficulty with d
 
 ### Requests
 All the request are made with this directory structure : 
+```
      test
      /   \
     B     A
    /
   C
+```
 
 #### Get all the directory of an user
 ```
