@@ -1,6 +1,6 @@
-# Login & logout
+## Login & logout
 
-## Login
+### Login
 * **URI** : /api/login/?$ 
 * **Method** : GET, POST
 * **credentials** : None
@@ -8,7 +8,7 @@
 
 Login page, will try to login with the given credentials, and start the session for this user.
 
-## Logout
+### Logout
 * **URI** : /api/logout/?$ 
 * **Method** : GET, POST
 * **credentials** : None
