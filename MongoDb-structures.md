@@ -19,11 +19,11 @@ Users are stored in the document "users".
 
 ### Requests
 #### User login 
-```
+```javascript
 db.users.findOne({ login: /^vUzI$/i, password: "1234"})
 ```
 **Java driver equivalent:**
-```
+```java
 MongoCollection<Document> collection = mongoClient.getCollection("users");
 
 BasicDBObject query = new BasicDBObject();
@@ -38,10 +38,10 @@ Document d = collection.find(query).first();
 Directories are stored in the document "directories". The main difficulty with directories is to handle the recursive nature of directory structures, and this perfect mongoDb's tutorial have been used : http://docs.mongodb.org/manual/tutorial/model-tree-structures/ . Here, the materialized path technique have been used.
 
 ### Structure
-```
+```json
 { 
-  "_id" : ObjectId("..."),
-  "owner" : ObjectId("..."),
+  "_id" : ObjectId,
+  "owner" : ObjectId,
   "name" : "directory_name",
   "path" : "/path/from/root/",
   "creation" : 2015-05-04 12:45:14,
@@ -66,7 +66,7 @@ All the request are made with this directory structure and the previously loaded
   C
 ```
 Creation requests : 
-```
+```javascript
 db.directories.insert({ name : "test", path : null,       owner : user._id });
 db.directories.insert({ name : "A",    path : "/test/",   owner : user._id });
 db.directories.insert({ name : "B",    path : "/test/",   owner : user._id });
@@ -74,23 +74,23 @@ db.directories.insert({ name : "C",    path : "/test/B/", owner : user._id });
 ```
 
 #### Get all the directories of an user
-```
+```javascript
 db.directories.find({ owner : user._id });
 ```
 
 #### Get the root directory content
-```
+```javascript
 db.directories.find({ owner : me._id, path: null });
 ```
 
 #### Get the content of a path
-```
+```javascript
 db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 ```
 The regex here use '^' and '$' to ensure that the path match perfectly.
 
 **Java driver equivalent:**
-```
+```java
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
 ArrayList<Directory> directories = new ArrayList<Directory>();
 
@@ -114,7 +114,7 @@ return directories.toArray(new Directory[0]);
 #### Check if a path exist (other than null) and get its infos
 Because even if the directory 'C' is empty, it still exist
 
-```
+```javascript
 db.directories.findOne({ owner : me._id, path: /^\/test\/B\/$/, name : "C" });
 ```
 
@@ -125,7 +125,7 @@ Note that this will still work with root directories :
 db.directories.findOne({ owner : me._id, path: null, name : "test" });
 ```
 **Java driver equivalent:**
-```
+```java
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
 String dir = paths.remove(paths.size() - 1);
 
