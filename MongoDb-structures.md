@@ -1,4 +1,4 @@
-# Users
+## Users
 
 Users are stored in the document "users".
 
@@ -33,7 +33,7 @@ query.put("password", password);
 Document d = collection.find(query).first();
 ```
 
-# Directories
+## Directories
 
 Directories are stored in the document "directories". The main difficulty with directories is to handle the recursive nature of directory structures, and this perfect mongoDb's tutorial have been used : http://docs.mongodb.org/manual/tutorial/model-tree-structures/ . Here, the materialized path technique have been used.
 
