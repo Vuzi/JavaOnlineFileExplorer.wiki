@@ -87,9 +87,30 @@ db.directories.find({ owner : me._id, path: null });
 ```
 db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 ```
-
 The regex here use '^' and '$' to ensure that the path match perfectly.
 
+Java driver equivalent:
+
+```
+MongoCollection<Document> collection = mongoClient.getCollection("directories");
+ArrayList<Directory> directories = new ArrayList<Directory>();
+
+BasicDBObject query = new BasicDBObject();
+
+if(dir.name == null)
+	query.put("path", null);
+else if(dir.path == null)
+	query.put("path","/" + dir.name + "/");
+else
+	query.put("path", dir.path + dir.name + "/");
+query.put("owner", new ObjectId(u.UID));
+
+for(Document d : collection.find(query)) {
+	directories.add(new Directory(d));
+}
+
+return directories.toArray(new Directory[0]);
+```
 
 #### Check if a path exist (other than null) and get its infos
 Because even if the directory 'C' is empty, it still exist
