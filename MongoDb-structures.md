@@ -22,3 +22,14 @@ Users are stored in the document "users".
 ```
 db.users.find({ login: /^vUzI$/i, password: "1234"})
 ```
+Java driver equivalent:
+```
+
+		MongoCollection<Document> collection = mongoClient.getCollection("users");
+		
+		BasicDBObject query = new BasicDBObject();
+		query.put("login", new BasicDBObject("$regex", login).append("$options", "i"));
+		query.put("password", password);
+		
+		Document d = collection.find(query).first();
+```
