@@ -20,7 +20,7 @@ Users are stored in the document "users".
 ### Requests
 #### User login 
 ```
-db.users.find({ login: /^vUzI$/i, password: "1234"})
+db.users.findOne({ login: /^vUzI$/i, password: "1234"})
 ```
 Java driver equivalent:
 ```
@@ -32,3 +32,34 @@ query.put("password", password);
 
 Document d = collection.find(query).first();
 ```
+
+# Directories
+
+Directories are stored in the document "directories". The main difficulty with directories is to handle the recursive nature of directory structures, and this perfect mongoDb's tutorial have been used : http://docs.mongodb.org/manual/tutorial/model-tree-structures/ . Here, the materialized path technique have been used.
+
+### Structure
+```
+{ 
+  "_id" : ObjectId("..."),
+  "owner" : ObjectId("..."),
+  "name" : "directory_name",
+  "path" : "/path/from/root/",
+  "creation" : 2015-05-04 12:45:14,
+  "edit" : 2015-05-04 12:45:14
+}
+```
+
+* **id** : Directory's ID
+* **owner** : Owner's ID
+* **name** : Directory's name
+* **path** : Directory path form root
+* **creation** : Creation date
+* **edit** : Last edit date
+
+### Requests
+#### Get all the directory of an user
+```
+user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
+db.directories.find({ owner : user._id });
+```
+
