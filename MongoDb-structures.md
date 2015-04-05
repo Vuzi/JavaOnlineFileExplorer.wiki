@@ -44,8 +44,8 @@ Directories are stored in the document "directories". The main difficulty with d
   "owner" : ObjectId,
   "name" : "directory_name",
   "path" : "/path/from/root/",
-  "creation" : 2015-05-04 12:45:14,
-  "edit" : 2015-05-04 12:45:14
+  "creation" : "2012-04-23T18:25:43.511Z",
+  "edit" : "2012-04-23T18:25:43.511Z"
 }
 ```
 
