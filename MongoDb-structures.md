@@ -18,3 +18,7 @@ Users are stored in the document "users".
 * **credentials** : Array of user's credentials, used to know which action who could do
 
 ### Requests
+#### User login 
+```
+db.users.find({ login: /^vUzI$/i, password: "1234"})
+```
