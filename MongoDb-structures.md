@@ -66,19 +66,16 @@ All the request are made with this directory structure :
 
 #### Get all the directory of an user
 ```
-user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
 db.directories.find({ owner : user._id });
 ```
 
 #### Get the root directory content
 ```
-user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
 db.directories.find({ owner : me._id, path: null });
 ```
 
 #### Get the content of a path
 ```
-user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
 db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 ```
 
@@ -89,8 +86,13 @@ The regex here use '^' and '$' to ensure that the path match perfectly.
 Because even if the directory 'C' is empty, it still exist
 
 ```
-user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
 db.directories.findOne({ owner : me._id, path: /^\/test\/B\/$/, name : "C" });
 ```
 
 The only way is to test the parent directory with the file we are looking for.
+
+Note that this will still work with root directories : 
+
+```
+db.directories.findOne({ owner : me._id, path: null, name : "test" });
+```
