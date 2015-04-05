@@ -6,7 +6,7 @@
 * **Credentials** : None
 * **Values** : login, password
 
-Login page, will try to login with the given credentials, and start the session for this user.
+Login page, will try to login with the given credentials, and start the session for this user. Relative information of the connected user will be send back.
 
 ### Logout
 * **URI** : /api/logout/?$ 
