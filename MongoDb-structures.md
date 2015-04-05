@@ -57,13 +57,20 @@ Directories are stored in the document "directories". The main difficulty with d
 * **edit** : Last edit date
 
 ### Requests
-All the request are made with this directory structure : 
+All the request are made with this directory structure and the previously loaded user as 'user' : 
 ```
      test
      /   \
     B     A
    /
   C
+```
+Creation requests : 
+```
+db.directories.insert({ name : "test", path : null,       owner : user._id });
+db.directories.insert({ name : "A",    path : "/test/",   owner : user._id });
+db.directories.insert({ name : "B",    path : "/test/",   owner : user._id });
+db.directories.insert({ name : "C",    path : "/test/B/", owner : user._id });
 ```
 
 #### Get all the directory of an user
