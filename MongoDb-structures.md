@@ -113,16 +113,12 @@ String dir = paths.remove(paths.size() - 1);
 BasicDBObject query = new BasicDBObject();
 query.put("owner", new ObjectId(u.UID));
 query.put("name", dir);
-	
-System.out.println("Dir : " + dir);
 
 if(paths.isEmpty()) {
 	query.put("path", null);
-	System.out.println("Path : " + null);
 } else {
 	String path = "^/" + String.join("/", paths) + "/$";
 	query.put("path", new BasicDBObject("$regex", path));
-	System.out.println("Path : " + path);
 }
 
 Document d = collection.find(query).first();
