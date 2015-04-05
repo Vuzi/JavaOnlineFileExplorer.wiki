@@ -5,7 +5,7 @@ Users are stored in the document "users".
 ### Structure
 ```json
 { 
-  "_id" : ObjectId("..."),
+  "_id" : ObjectId,
   "login" : "vuzi",
   "password" : "1234",
   "credentials" : [ "user", "admin"] 
