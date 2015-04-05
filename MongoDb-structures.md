@@ -91,7 +91,7 @@ db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 The regex here use '^' and '$' to ensure that the path match perfectly.
 
 
-#### Check if a path exist (other than null)
+#### Check if a path exist (other than null) and get its infos
 Because even if the directory 'C' is empty, it still exist
 
 ```
@@ -99,9 +99,36 @@ db.directories.findOne({ owner : me._id, path: /^\/test\/B\/$/, name : "C" });
 ```
 
 The only way is to test the parent directory with the file we are looking for.
-
 Note that this will still work with root directories : 
 
 ```
 db.directories.findOne({ owner : me._id, path: null, name : "test" });
+```
+Java driver equivalent:
+
+```
+MongoCollection<Document> collection = mongoClient.getCollection("directories");
+String dir = paths.remove(paths.size() - 1);
+
+BasicDBObject query = new BasicDBObject();
+query.put("owner", new ObjectId(u.UID));
+query.put("name", dir);
+	
+System.out.println("Dir : " + dir);
+
+if(paths.isEmpty()) {
+	query.put("path", null);
+	System.out.println("Path : " + null);
+} else {
+	String path = "^/" + String.join("/", paths) + "/$";
+	query.put("path", new BasicDBObject("$regex", path));
+	System.out.println("Path : " + path);
+}
+
+Document d = collection.find(query).first();
+
+if(d == null)
+	return null;
+else
+	return new Directory(d);
 ```
