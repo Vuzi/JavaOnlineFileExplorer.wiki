@@ -23,15 +23,15 @@ Users are stored in the document "users".
 db.users.findOne({ login: /^vUzI$/i, password: "1234"})
 ```
 > Java driver equivalent:
-> ```
-> MongoCollection<Document> collection = mongoClient.getCollection("users");
-> 
-> BasicDBObject query = new BasicDBObject();
-> query.put("login", new BasicDBObject("$regex", login).append("$options", "i"));
-> query.put("password", password);
-> 
-> Document d = collection.find(query).first();
-> ```
+```
+MongoCollection<Document> collection = mongoClient.getCollection("users");
+
+BasicDBObject query = new BasicDBObject();
+query.put("login", new BasicDBObject("$regex", login).append("$options", "i"));
+query.put("password", password);
+
+Document d = collection.find(query).first();
+```
 
 ## Directories
 
@@ -90,7 +90,6 @@ db.directories.find({ owner : me._id, path: /^\/test\/$/ });
 The regex here use '^' and '$' to ensure that the path match perfectly.
 
 > Java driver equivalent:
-
 ```
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
 ArrayList<Directory> directories = new ArrayList<Directory>();
@@ -125,8 +124,7 @@ Note that this will still work with root directories :
 ```
 db.directories.findOne({ owner : me._id, path: null, name : "test" });
 ```
-Java driver equivalent:
-
+> Java driver equivalent:
 ```
 MongoCollection<Document> collection = mongoClient.getCollection("directories");
 String dir = paths.remove(paths.size() - 1);
