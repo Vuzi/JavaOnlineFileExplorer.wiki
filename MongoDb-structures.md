@@ -52,14 +52,45 @@ Directories are stored in the document "directories". The main difficulty with d
 * **id** : Directory's ID
 * **owner** : Owner's ID
 * **name** : Directory's name
-* **path** : Directory path form root
+* **path** : Directory path form root, null if the directory is at the root directory
 * **creation** : Creation date
 * **edit** : Last edit date
 
 ### Requests
+All the request are made with this directory structure : 
+     test
+     /   \
+    B     A
+   /
+  C
+
 #### Get all the directory of an user
 ```
 user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
 db.directories.find({ owner : user._id });
 ```
 
+#### Get the root directory content
+```
+user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
+db.directories.find({ owner : me._id, path: null });
+```
+
+#### Get the content of a path
+```
+user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
+db.directories.find({ owner : me._id, path: /^\/test\/$/ });
+```
+
+The regex here use '^' and '$' to ensure that the path match perfectly.
+
+
+#### Check if a path exist (other than null)
+Because even if the directory 'C' is empty, it still exist
+
+```
+user = db.users.findOne({ login: /^vUzI$/i, password: "1234"}); // See previous data type
+db.directories.findOne({ owner : me._id, path: /^\/test\/B\/$/, name : "C" });
+```
+
+The only way is to test the parent directory with the file we are looking for.
