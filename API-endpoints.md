@@ -16,3 +16,20 @@ Login page, will try to login with the given credentials, and start the session 
 
 Logout page, will log out the user if this current user is connect. If not connected, no actions will be performed.
 
+## Directories
+
+### Directory content
+* **URI** : /api/dir/(.*)/?$ 
+* **Method** : GET
+* **Credentials** : user
+* **Values** : None
+
+Will try to load a directory for the current user, usign the path in the URI.
+
+### Directory content
+* **URI** : /api/dir-id/(.*)/?$ 
+* **Method** : GET
+* **Credentials** : user
+* **Values** : None
+
+Will try to load a directory for the current user, usign the ID in the URI.
