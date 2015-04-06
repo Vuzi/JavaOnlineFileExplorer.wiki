@@ -153,6 +153,7 @@ Because of our database structure, we'll need to proceed in two step. The first 
 And, since there is no new things on the database side, only the Java side is needed:
 
 **Java driver equivalent:**
+
 Rename our current directory : 
 ```java
 BasicDBObject query = new BasicDBObject();
