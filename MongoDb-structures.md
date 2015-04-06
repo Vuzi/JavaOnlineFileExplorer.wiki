@@ -149,8 +149,11 @@ else
 ```
 
 #### Rename a directory
-Because of our database structure, we'll need to proceed in two step. The first step is to rename our current file
+Because of our database structure, we'll need to proceed in two step. The first step is to rename our current directory, and the second step to rename every directory the are contained by the renamed directory.
+And, since there is no new things on the database side, only the Java side is needed:
 
+**Java driver equivalent:**
+Rename our current directory : 
 ```java
 BasicDBObject query = new BasicDBObject();
 query.put("_id", new ObjectId(d.UID));
