@@ -147,3 +147,43 @@ if(d == null)
 else
 	return new Directory(d);
 ```
+
+#### Rename a directory
+Because of our database structure, we'll need to proceed in two step. The first step is to rename our current file
+
+```java
+BasicDBObject query = new BasicDBObject();
+query.put("_id", new ObjectId(d.UID));
+		
+BasicDBObject update = new BasicDBObject();
+update.append("$set", new BasicDBObject().append("name", newName));
+		
+collection.updateOne(query, update);
+```
+
+And the second step is to update every path containing our directory path : 
+
+```java
+
+// Update paths
+query = new BasicDBObject();
+query.put("owner", new ObjectId(u.UID));
+
+if(d.getPathList().size() > 0) {
+	String pathRegex = "^/" + String.join("/", d.getPathList()) + "/" + d.name + "/";
+	query.put("path", new BasicDBObject("$regex", pathRegex));
+} else {
+	String pathRegex = "^/" + d.name + "/";
+	query.put("path", new BasicDBObject("$regex", pathRegex));
+}
+
+for(Document doc : collection.find(query)) {
+	query = new BasicDBObject();
+	query.put("_id", doc.getObjectId("_id"));
+	
+	update = new BasicDBObject();
+	update.append("$set", new BasicDBObject().append("path", newPath + doc.getString("path").substring(oldPath.length())));
+
+	collection.updateOne(query, update);
+}
+```
