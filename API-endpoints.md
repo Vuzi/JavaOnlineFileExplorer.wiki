@@ -4,7 +4,9 @@
 * **URI** : /api/login/?$ 
 * **Method** : GET, POST
 * **Credentials** : None
-* **Values** : login, password
+* **Values** 
+* * login : The user's login
+* * password : The user's password
 
 Login page, will try to login with the given credentials, and start the session for this user. Relative information of the connected user will be send back.
 
