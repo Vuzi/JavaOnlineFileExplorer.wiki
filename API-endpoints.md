@@ -1,6 +1,10 @@
+## General
+All the data sent to the endpoints should be provided in JSON form in the request's body (raw). The only exception is files, which will make the server ignore JSON arguments provided.
+
 ## Login & logout
 
 ### Login
+#### Endpoint
 * **URI** : /api/login/?$ 
 * **Method** : GET, POST
 * **Credentials** : None
@@ -8,24 +12,53 @@
  * login : The user's login
  * password : The user's password
 
+```
+{
+  "login" : "Vuzi",
+  "password" : "1234"
+}
+```
+
+#### Action
 Login page, will try to login with the given credentials, and start the session for this user. Relative information of the connected user will be send back.
 
+#### Response
+The connected user.
+```
+{
+    "error": false,
+    "code": 200,
+    "data": {
+        "UID": "55183df6923cad0997b84d08",
+        "login": "vuzi",
+        "password": "1234",
+        "credentials": [
+            "user",
+            "admin"
+        ]
+    }
+}
+```
 ### Logout
+#### Endpoint
 * **URI** : /api/logout/?$ 
 * **Method** : GET, POST
 * **Credentials** : None
 * **Values** : None
 
+#### Action
 Logout page, will log out the user if this current user is connect. If not connected, no actions will be performed.
 
 ## Directories
 
 ### Directory content
+#### Endpoint
 * **URI** : /api/dir/(.*)/?$ 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
 
+#### Action
 Will try to load a directory for the current user, usign the path in the URI. Note that the root directory will not have any name, nor any date or path.
 
 ### Directory content
@@ -34,9 +67,11 @@ Will try to load a directory for the current user, usign the path in the URI. No
 * **Credentials** : user
 * **Values** : None
 
+#### Action
 Will try to load a directory for the current user, usign the ID in the URI. Note that the root directory will not have any name, nor any date or path.
 
 ### Directory modification
+#### Endpoint
 * **URI** : /api/dir/(.*)/?$ 
 * **Method** : POST
 * **Credentials** : user
@@ -44,7 +79,35 @@ Will try to load a directory for the current user, usign the ID in the URI. Note
  * action : 'create', 'delete' or 'rename'
  * name : The new name, only used for the 'rename' action
 
+```
+{
+  "action " : "rename",
+  "name " : "hello"
+}
+```
+
+#### Action
 Will try to perform the selected action. None of those actions can be performed on the root directory.
 * Create : Will try to create the requested path. Note that the parent of the created directory must already exist
 * Delete : Will try to delete the requested path. Note that the directory must be empty to be deleted
 * Rename : Will rename the requested path.
+
+### Directory deletion
+#### Endpoint
+* **URI** : /api/dir/(.*)/?$ 
+* **Method** : DELETE
+* **Credentials** : user
+* **Values** : None
+
+#### Action
+Will try to delete the requested path. Note that the directory must be empty to be deleted.
+
+### Directory creation
+#### Endpoint
+* **URI** : /api/dir/(.*)/?$ 
+* **Method** : DELETE
+* **Credentials** : user
+* **Values** : None
+
+#### Action
+Will try to create the requested path. Note that the parent of the created directory must already exist.
