@@ -49,6 +49,16 @@ The connected user.
 #### Action
 Logout page, will log out the user if this current user is connect. If not connected, no actions will be performed.
 
+#### Response
+No particular data.
+```
+{
+    "error": false,
+    "code": 200,
+    "data": "You are now disconnected"
+}
+```
+
 ## Directories
 
 ### Directory content
@@ -61,14 +71,33 @@ Logout page, will log out the user if this current user is connect. If not conne
 #### Action
 Will try to load a directory for the current user, usign the path in the URI. Note that the root directory will not have any name, nor any date or path.
 
-### Directory content
-* **URI** : /api/dir-id/(.*)/?$ 
-* **Method** : GET
-* **Credentials** : user
-* **Values** : None
-
-#### Action
-Will try to load a directory for the current user, usign the ID in the URI. Note that the root directory will not have any name, nor any date or path.
+#### Response
+No particular data.
+```
+{
+    "error": false,
+    "code": 200,
+    "data": {
+        "UID": "552c4c182d0a440fb46077a0",
+        "name": "A2",
+        "edit": "2015-04-14T01:07:04Z",
+        "creation": "2015-04-14T01:07:04Z",
+        "path": "/test/",
+        "directories": [
+            {
+                "UID": "552c4c752d0a440fb46077a1",
+                "name": "bonjour",
+                "edit": "2015-04-14T01:08:37Z",
+                "creation": "2015-04-14T01:08:37Z",
+                "path": "/test/A2/",
+                "directories": null,
+                "files": null
+            }
+        ],
+        "files": []
+    }
+}
+```
 
 ### Directory modification
 #### Endpoint
@@ -88,9 +117,37 @@ Will try to load a directory for the current user, usign the ID in the URI. Note
 
 #### Action
 Will try to perform the selected action. None of those actions can be performed on the root directory.
-* Create : Will try to create the requested path. Note that the parent of the created directory must already exist
-* Delete : Will try to delete the requested path. Note that the directory must be empty to be deleted
+* Create : Will try to create the requested path. Note that the parent of the created directory must already exist.
+* Delete : Will try to delete the requested path. Note that the directory must be empty to be deleted.
 * Rename : Will rename the requested path.
+
+#### Response
+The modified directory, or the parent directory in case of deletion.
+```
+{
+    "error": false,
+    "code": 200,
+    "data": {
+        "UID": "552c4c182d0a440fb46077a0",
+        "name": "A2",
+        "edit": "2015-04-14T01:07:04Z",
+        "creation": "2015-04-14T01:07:04Z",
+        "path": "/test/",
+        "directories": [
+            {
+                "UID": "552c4c752d0a440fb46077a1",
+                "name": "hello",
+                "edit": "2015-04-14T01:08:37Z",
+                "creation": "2015-04-14T01:08:37Z",
+                "path": "/test/A2/",
+                "directories": null,
+                "files": null
+            }
+        ],
+        "files": []
+    }
+}
+```
 
 ### Directory deletion
 #### Endpoint
@@ -102,6 +159,9 @@ Will try to perform the selected action. None of those actions can be performed 
 #### Action
 Will try to delete the requested path. Note that the directory must be empty to be deleted.
 
+#### Response
+The parent directory. See the modification endpoint.
+
 ### Directory creation
 #### Endpoint
 * **URI** : /api/dir/(.*)/?$ 
@@ -111,3 +171,6 @@ Will try to delete the requested path. Note that the directory must be empty to 
 
 #### Action
 Will try to create the requested path. Note that the parent of the created directory must already exist.
+
+#### Response
+The modified directory. See the modification endpoint.
