@@ -187,53 +187,6 @@ The tree of all the user's directories.
                         "files": null
                     },
                     {
-                        "UID": "5522a0362d0a4420f8deb436",
-                        "name": "1",
-                        "edit": "2015-04-06T17:03:18Z",
-                        "creation": "2015-04-06T17:03:18Z",
-                        "path": "/test/",
-                        "directories": [
-                            {
-                                "UID": "5522a4bd2d0a442ee01defaf",
-                                "name": "1_1",
-                                "edit": "2015-04-06T17:22:37Z",
-                                "creation": "2015-04-06T17:22:37Z",
-                                "path": "/test/1/",
-                                "directories": [
-                                    {
-                                        "UID": "5522b4882d0a442ee0b5436b",
-                                        "name": "4",
-                                        "edit": "2015-04-06T18:30:00Z",
-                                        "creation": "2015-04-06T18:30:00Z",
-                                        "path": "/test/1/1_1/",
-                                        "directories": [],
-                                        "files": null
-                                    }
-                                ],
-                                "files": null
-                            },
-                            {
-                                "UID": "5522a8b12d0a442ee06d5315",
-                                "name": "1_2",
-                                "edit": "2015-04-06T17:39:29Z",
-                                "creation": "2015-04-06T17:39:29Z",
-                                "path": "/test/1/",
-                                "directories": [],
-                                "files": null
-                            },
-                            {
-                                "UID": "5522c51c2d0a442118240401",
-                                "name": "lélé_ô_à",
-                                "edit": "2015-04-06T19:40:44Z",
-                                "creation": "2015-04-06T19:40:44Z",
-                                "path": "/test/1/",
-                                "directories": [],
-                                "files": null
-                            }
-                        ],
-                        "files": null
-                    },
-                    {
                         "UID": "552c4c182d0a440fb46077a0",
                         "name": "A2",
                         "edit": "2015-04-14T01:07:04Z",
