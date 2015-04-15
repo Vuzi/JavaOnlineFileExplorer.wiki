@@ -280,7 +280,7 @@ The parent directory. See the modification endpoint.
 ### Directory creation
 #### Endpoint
 * **URI** : /api/dir/(.*)/?$ 
-* **Method** : DELETE
+* **Method** : PUT
 * **Credentials** : user
 * **Values** : None
 
