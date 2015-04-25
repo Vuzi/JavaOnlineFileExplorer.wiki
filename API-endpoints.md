@@ -12,7 +12,7 @@ All the data sent to the endpoints should be provided in JSON form in the reques
  * login : The user's login
  * password : The user's password
 
-```
+```javascript
 {
   "login" : "Vuzi",
   "password" : "1234"
@@ -24,7 +24,7 @@ Login page, will try to login with the given credentials, and start the session 
 
 #### Response
 The connected user.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -51,7 +51,7 @@ Logout page, will log out the user if this current user is connect. If not conne
 
 #### Response
 No particular data.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -73,7 +73,7 @@ Will try to load a directory for the current user, usign the path in the URI. No
 
 #### Response
 No particular data.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -111,7 +111,7 @@ Will try to load a directory for the current user by its ID, usign the path in t
 
 #### Response
 No particular data.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -149,7 +149,7 @@ Will display the current user tree of directories. Files will be omitted.
 
 #### Response
 The tree of all the user's directories.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -223,7 +223,7 @@ The tree of all the user's directories.
  * action : 'create', 'delete' or 'rename'
  * name : The new name, only used for the 'rename' action
 
-```
+```javascript
 {
   "action " : "rename",
   "name " : "hello"
@@ -238,7 +238,7 @@ Will try to perform the selected action. None of those actions can be performed 
 
 #### Response
 The modified directory, or the parent directory in case of deletion.
-```
+```javascript
 {
     "error": false,
     "code": 200,
@@ -304,7 +304,7 @@ Upload the given files into the directory used in the URI. The URI must exist.
 #### Response
 The uploaded files. In case of multiple upload, an array of the uploaded files is returned.
 
-```
+```javascript
 {
     "UID": "553bb6d82d0a441d082af466",
     "name": "test2.jpg",
@@ -330,7 +330,7 @@ Display the information for the selected file.
 #### Response
 The file informations.
 
-```
+```javascript
 {
     "UID": "553bb6d82d0a441d082af466",
     "name": "test2.jpg",
