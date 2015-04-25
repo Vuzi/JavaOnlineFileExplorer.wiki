@@ -63,7 +63,7 @@ No particular data.
 
 ### Directory content
 #### Endpoint
-* **URI** : /api/dir/(.*)/?$ 
+* **URI** : /api/dir/{path}/? 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
@@ -101,7 +101,7 @@ No particular data.
 
 ### Directory content by ID
 #### Endpoint
-* **URI** : /api/dir-id/(.*)/?$ 
+* **URI** : /api/dir-id/{id}/? 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
@@ -139,7 +139,7 @@ No particular data.
 
 ### Directory tree
 #### Endpoint
-* **URI** : /api/tree/?$ 
+* **URI** : /api/tree/?
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
@@ -216,7 +216,7 @@ The tree of all the user's directories.
 
 ### Directory modification
 #### Endpoint
-* **URI** : /api/dir/(.*)/?$ 
+* **URI** : /api/dir/{path}/? 
 * **Method** : POST
 * **Credentials** : user
 * **Values** :
@@ -266,7 +266,7 @@ The modified directory, or the parent directory in case of deletion.
 
 ### Directory deletion
 #### Endpoint
-* **URI** : /api/dir/(.*)/?$ 
+* **URI** : /api/dir/{path}/? 
 * **Method** : DELETE
 * **Credentials** : user
 * **Values** : None
@@ -293,7 +293,7 @@ The modified directory. See the modification endpoint.
 ## Files
 ### File creation/upload
 #### Endpoint
-* **URI** : /api/file/(.*)/?$ 
+* **URI** : /api/file/{path}/? 
 * **Method** : POST
 * **Credentials** : user
 * **Values** : None
@@ -319,7 +319,7 @@ The uploaded files. In case of multiple upload, an array of the uploaded files i
 
 ### File information
 #### Endpoint
-* **URI** : /api/file/(.*)/?$ 
+* **URI** : /api/file/{path}/? 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
@@ -345,7 +345,7 @@ The file informations.
 
 ### File download
 #### Endpoint
-* **URI** : /api/file-donwload/(.*)/?$ 
+* **URI** : /api/file-donwload/{path}/? 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
