@@ -293,7 +293,7 @@ The modified directory. See the modification endpoint.
 ## Files
 ### File creation/upload
 #### Endpoint
-* **URI** : /api/file/{path}/? 
+* **URI** : /api/file-bin/{path}/? 
 * **Method** : POST
 * **Credentials** : user
 * **Values** : None
@@ -345,7 +345,7 @@ The file informations.
 
 ### File download
 #### Endpoint
-* **URI** : /api/file-donwload/{path}/? 
+* **URI** : /api/file-bin/{path}/? 
 * **Method** : GET
 * **Credentials** : user
 * **Values** : None
