@@ -289,3 +289,69 @@ Will try to create the requested path. Note that the parent of the created direc
 
 #### Response
 The modified directory. See the modification endpoint.
+
+## Files
+### File creation/upload
+#### Endpoint
+* **URI** : /api/file/(.*)/?$ 
+* **Method** : POST
+* **Credentials** : user
+* **Values** : None
+
+#### Action
+Upload the given files into the directory used in the URI. The URI must exist.
+
+#### Response
+The uploaded files. In case of multiple upload, an array of the uploaded files is returned.
+
+```
+{
+    "UID": "553bb6d82d0a441d082af466",
+    "name": "test2.jpg",
+    "path": "/upload_test/",
+    "creationDate": "2015-04-25T17:46:32Z",
+    "modificationDate": "2015-04-25T17:46:32Z",
+    "type": "image/jpeg",
+    "size": 3033712,
+    "parentUID": "553bb69d2d0a441d082af454"
+}
+```
+
+### File information
+#### Endpoint
+* **URI** : /api/file/(.*)/?$ 
+* **Method** : GET
+* **Credentials** : user
+* **Values** : None
+
+#### Action
+Display the information for the selected file.
+
+#### Response
+The file informations.
+
+```
+{
+    "UID": "553bb6d82d0a441d082af466",
+    "name": "test2.jpg",
+    "path": "/upload_test/",
+    "creationDate": "2015-04-25T17:46:32Z",
+    "modificationDate": "2015-04-25T17:46:32Z",
+    "type": "image/jpeg",
+    "size": 3033712,
+    "parentUID": "553bb69d2d0a441d082af454"
+}
+```
+
+### File download
+#### Endpoint
+* **URI** : /api/file-donwload/(.*)/?$ 
+* **Method** : GET
+* **Credentials** : user
+* **Values** : None
+
+#### Action
+Download the selected file.
+
+#### Response
+The file itself.
