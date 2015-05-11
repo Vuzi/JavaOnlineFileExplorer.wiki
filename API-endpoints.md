@@ -355,3 +355,37 @@ Download the selected file.
 
 #### Response
 The file itself.
+
+## Searh
+
+### General search
+#### Endpoint
+* **URI** : /api/search/{path}/? 
+* **Method** : GET, POST
+* **Credentials** : user
+* **Values** : 
+ * search : The name to search (can be a regex)
+ * element : directory|file|both The type of element to search. Default value is 'both'
+ * recrusive : true|false If the search must be recursive, or not. Default if 'false'
+ * order : name_asc|name_desc|size_asc|size_desc|none On which element sort the list. Default is 'none'
+
+#### Action
+Search in the provided directory the provided regex, using all the provided rules. Note that on directory, sorting by size have no effect.
+
+#### Response
+An array of results
+```javascript
+{
+    "error": false,
+    "code": 200,
+    "data": [
+        "UID": "552c4c182d0a440fb46077a0",
+        "name": "A2",
+        "edit": "2015-04-14T01:07:04Z",
+        "creation": "2015-04-14T01:07:04Z",
+        "path": "/test/",
+        "directories": null
+        "files": null
+    ]
+}
+```
